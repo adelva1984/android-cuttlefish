@@ -6,7 +6,10 @@ exports_files([
     "HOW_TO_GET_SOURCE_CODE",
     "LICENSE",
     "shared/rc.local",
-] + glob(["shared/config/*"]))
+] + glob([
+    "secure_env/etc/**",
+    "shared/config/*",
+]))
 
 genrule(
     name = "openwrt_rootfs_base_x86_64",
