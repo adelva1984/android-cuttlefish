@@ -1,0 +1,23 @@
+package(
+    default_visibility = ["//:android_cuttlefish"],
+)
+
+exports_files([
+    "HOW_TO_GET_SOURCE_CODE",
+    "LICENSE",
+    "shared/rc.local",
+] + glob(["shared/config/*"]))
+
+genrule(
+    name = "openwrt_rootfs_base_x86_64",
+    srcs = ["@openwrt//:x86_64/images/openwrt-25.12.6-x86-64-generic-squashfs-rootfs.img.gz"],
+    outs = ["openwrt_rootfs_base_x86_64.img"],
+    cmd = "gzip -dc $< > $@",
+)
+
+genrule(
+    name = "openwrt_rootfs_base_aarch64",
+    srcs = ["@openwrt//:aarch64/images/openwrt-25.12.6-armsr-armv8-generic-squashfs-rootfs.img.gz"],
+    outs = ["openwrt_rootfs_base_aarch64.img"],
+    cmd = "gzip -dc $< > $@",
+)

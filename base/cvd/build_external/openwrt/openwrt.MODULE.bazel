@@ -1,0 +1,2 @@
+openwrt = use_extension("//build_external/openwrt:openwrt_repo.bzl", "openwrt_ext")
+use_repo(openwrt, "openwrt")
